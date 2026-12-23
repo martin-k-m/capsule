@@ -226,12 +226,12 @@ which is an error about the caller's terminal and says nothing about the capsule
 
 **Root cause.** `runShell` passed `-it` unconditionally. Every other command
 gates the TTY on actually having one: `up`, `exec` and `run` all check
-`isTerminal(os.Stdin) && isTerminal(os.Stdout)` first, and CLAUDE.md states the
-rule as a convention the whole tool follows. `shell` predated the convention and
+`isTerminal(os.Stdin) && isTerminal(os.Stdout)` first, and the project's written
+conventions state that rule for the whole tool. `shell` predated the convention and
 was never brought in line with it.
 
-**How it was caught.** Auditing every claim in README.md and CLAUDE.md against
-the code, rather than by a test. The convention was written down as a fact about
+**How it was caught.** Auditing every claim in README.md and the written conventions
+against the code, rather than by a test. The convention was written down as a fact about
 capsule, and one command did not implement it. That is the kind of gap a test
 suite does not find, because there was no test asserting the rule anywhere except
 in the commands that already followed it.
